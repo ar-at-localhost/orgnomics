@@ -31,7 +31,6 @@
             pkgs = import inputs.nixpkgs {
               inherit system;
               overlays = [
-                inputs.ldx.overlays.default
                 inputs.yalms.overlays.default
               ];
             };
@@ -44,9 +43,13 @@
     };
   in {
     devShells = forEachSupportedSystem (
-      {pkgs, ...}: {
+      {
+        pkgs,
+        system,
+        ...
+      }: {
         default = pkgs.mkShell {
-          packages = with pkgs; [alejandra ldx];
+          packages = with pkgs; [alejandra] ++ [inputs.ldx.packages.${system}.default];
           shellHook = ''
             ldx sync
             eval $(ldx env)
