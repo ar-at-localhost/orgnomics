@@ -76,6 +76,9 @@
       {pkgs, ...}: mkOutputs pkgs
     );
 
-    nixvimModules.orgnomics = ./nixvim.nix;
+    nixvimModules = {
+      default = ./nixvim.nix;
+      orgnomics = ./nixvim.nix;
+    };
   };
 }
